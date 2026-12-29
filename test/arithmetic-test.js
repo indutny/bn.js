@@ -128,6 +128,15 @@ describe('BN.js/Arithmetic', function () {
       b = new BN('1000000000000', 16);
       assert.equal(b.isub(a).toString(16), 'fffffffedcbb');
     });
+
+    it('should subtract a number from itself in place', function () {
+      ['0', '5', '-5', '123456789012345678901234567890', '-123456789012345678901234567890'].forEach(function (s) {
+        var a = new BN(s);
+        a.isub(a);
+        assert.equal(a.toString(), '0');
+        assert.equal(a.isNeg(), false);
+      });
+    });
   });
 
   describe('.isubn()', function () {
